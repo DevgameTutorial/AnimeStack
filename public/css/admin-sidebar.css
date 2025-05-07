@@ -1,0 +1,206 @@
+/* CSS untuk Sidebar Admin AnimeStack */
+
+/* Transisi untuk sidebar */
+#admin-sidebar {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+    scrollbar-width: thin;
+    scrollbar-color: #6366F1 #4338CA;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    height: 100vh; /* Memastikan tinggi penuh viewport */
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Pastikan konten sidebar mengisi seluruh tinggi yang tersedia */
+#admin-sidebar > nav {
+    flex: 1 1 auto;
+}
+
+/* Pastikan area tombol keluar selalu di dasar sidebar */
+#admin-sidebar > div:last-child {
+    margin-top: auto;
+}
+
+/* Efek bayangan saat sidebar muncul pada mode mobile */
+#admin-sidebar:not(.-translate-x-full) {
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Styling untuk link */
+#admin-sidebar a {
+    position: relative;
+    transition: all 0.3s ease;
+    border-left: 0 solid transparent;
+    overflow: hidden;
+}
+
+/* Indikator link aktif */
+#admin-sidebar a.active-link {
+    background-color: rgba(79, 70, 229, 0.5);
+    font-weight: 600;
+    border-left: 4px solid #818cf8;
+    padding-left: calc(1.25rem - 4px);
+}
+
+/* Hover effect untuk link */
+#admin-sidebar a:hover {
+    transform: translateX(3px);
+    background-color: rgba(79, 70, 229, 0.5);
+}
+
+#admin-sidebar a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 4px;
+    height: 0;
+    background: linear-gradient(to bottom, #818cf8, #6366F1);
+    transition: height 0.3s ease;
+}
+
+#admin-sidebar a:hover::before {
+    height: 100%;
+}
+
+/* Animasi untuk ikon dalam link */
+#admin-sidebar a svg {
+    transition: all 0.3s ease-in-out;
+}
+
+#admin-sidebar a:hover svg {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.5));
+}
+
+#admin-sidebar a.active-link svg {
+    color: white !important;
+}
+
+/* Animasi untuk tombol toggle sidebar */
+#sidebar-toggle {
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+}
+
+#sidebar-toggle:hover {
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.6);
+}
+
+/* Logo hover effect */
+#admin-sidebar .flex.items-center {
+    transition: all 0.3s ease;
+}
+
+#admin-sidebar .flex.items-center:hover span {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+#admin-sidebar .flex.items-center img {
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 0 5px rgba(99, 102, 241, 0.3));
+}
+
+#admin-sidebar .flex.items-center:hover img {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.5));
+}
+
+/* Styling untuk scrollbar */
+#admin-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+#admin-sidebar::-webkit-scrollbar-track {
+    background: rgba(67, 56, 202, 0.3);
+    border-radius: 6px;
+}
+
+#admin-sidebar::-webkit-scrollbar-thumb {
+    background-color: rgba(99, 102, 241, 0.8);
+    border-radius: 6px;
+}
+
+#admin-sidebar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(99, 102, 241, 1);
+}
+
+/* Efek shadow untuk sidebar */
+@media (min-width: 768px) {
+    #admin-sidebar {
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* Animasi untuk tombol keluar */
+#admin-sidebar .bg-gradient-to-r {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#admin-sidebar .bg-gradient-to-r::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+    transition: all 0.6s ease;
+}
+
+#admin-sidebar .bg-gradient-to-r:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(220, 38, 38, 0.3);
+}
+
+#admin-sidebar .bg-gradient-to-r:hover::before {
+    left: 100%;
+}
+
+/* Styling untuk garis pembatas */
+#admin-sidebar .border-b-2 {
+    position: relative;
+    overflow: hidden;
+}
+
+#admin-sidebar .border-b-2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.7), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: -100% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Memastikan tampilan sidebar benar pada semua ukuran layar */
+@media (max-height: 650px) {
+    #admin-sidebar nav {
+        padding-bottom: 60px; /* Beri ruang untuk tombol keluar */
+    }
+}
+
+/* Styling untuk sidebar dalam mode gelap */
+@media (prefers-color-scheme: dark) {
+    #admin-sidebar {
+        background: linear-gradient(to bottom, #1e1b4b, #312e81);
+    }
+
+    #admin-sidebar a:hover {
+        background-color: rgba(79, 70, 229, 0.5);
+    }
+
+    #admin-sidebar .border-b-2::after {
+        background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.7), transparent);
+    }
+}

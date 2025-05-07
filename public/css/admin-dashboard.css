@@ -1,0 +1,103 @@
+/* CSS untuk Dashboard Admin AnimeStack */
+
+/* Styling dan animasi untuk kartu statistik */
+.dashboard-admin .grid > div {
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.dashboard-admin .grid > div:hover {
+    transform: translateY(-5px);
+}
+
+/* Animasi untuk angka statistik */
+#total-anime, #active-users, #unread-complaints {
+    position: relative;
+    display: inline-block;
+    counter-reset: num;
+    animation: countUp 2s ease-out forwards;
+}
+
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Styling untuk header */
+.dashboard-admin h1 {
+    position: relative;
+}
+
+.dashboard-admin h1::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #4338CA, #6366F1);
+    border-radius: 3px;
+}
+
+/* Hover effect untuk tombol "Lihat Detail" */
+.dashboard-admin a {
+    transition: all 0.3s ease;
+}
+
+.dashboard-admin a:hover {
+    letter-spacing: 0.5px;
+}
+
+/* Animasi untuk ikon dalam kartu */
+.dashboard-admin .p-3 svg {
+    transition: transform 0.3s ease;
+}
+
+.dashboard-admin .grid > div:hover .p-3 svg {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Styling untuk tabel */
+.dashboard-admin table {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.dashboard-admin thead {
+    background: linear-gradient(90deg, #f9fafb, #f3f4f6);
+}
+
+.dashboard-admin tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.dashboard-admin tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* Styling untuk grafik dalam card */
+.dashboard-admin canvas {
+    transition: all 0.3s ease;
+}
+
+.dashboard-admin .bg-white:hover canvas {
+    filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Styling untuk responsivitas pada layar kecil */
+@media (max-width: 768px) {
+    .dashboard-admin h1 {
+        font-size: 1.75rem;
+    }
+
+    .dashboard-admin .grid > div {
+        margin-bottom: 1rem;
+    }
+}

@@ -1,0 +1,87 @@
+/* CSS untuk halaman Terms & Conditions */
+
+body {
+    background-attachment: fixed !important;
+}
+
+.prose h2 {
+    position: relative;
+    padding-left: 1rem;
+}
+
+.prose h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    width: 4px;
+    background: linear-gradient(to bottom, #4f46e5, #818cf8);
+    border-radius: 2px;
+}
+
+.prose ul li {
+    position: relative;
+}
+
+.prose ul li::marker {
+    color: #4f46e5;
+}
+
+/* Efek pada section saat hover */
+.prose section {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.prose section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.1);
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Animasi untuk konten */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.prose section {
+    animation: fadeIn 0.5s ease-out forwards;
+    animation-delay: calc(var(--section-index, 0) * 0.1s);
+    opacity: 0;
+}
+
+/* Responsif untuk mobile */
+@media (max-width: 640px) {
+    .prose h2 {
+        font-size: 1.25rem;
+    }
+
+    .prose section {
+        padding: 0.5rem;
+    }
+}
+
+/* Gaya untuk link */
+.prose a {
+    color: #4f46e5;
+    text-decoration: underline;
+    transition: color 0.2s;
+}
+
+.prose a:hover {
+    color: #818cf8;
+}
+
+/* Efek scroll yang mulus */
+html {
+    scroll-behavior: smooth;
+}
